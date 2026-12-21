@@ -45,7 +45,7 @@
   /* soft click on every other button and radio card */
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('button,.rc');
-    if(!b||b.id==='next'||b.id==='back'||b.id==='snd'||b.classList.contains('flip')||b.id==='stampBtn') return;
+    if(!b||b.id==='next'||b.id==='back'||b.id==='snd'||b.id==='startBtn'||b.classList.contains('flip')||b.id==='stampBtn') return;
     sfx.tap();
   },true);
 
@@ -72,11 +72,13 @@
     var last=i===total-1;
     back.disabled=i===0;
     next.textContent=last?'Start over':'Next';
+    document.body.classList.toggle('intro-on',i===0);
     updNext();
     fill.style.width=((i+1)/total*100)+'%';
     window.scrollTo(0,0);
     if(push!==false){ try{ history.replaceState(null,'','#'+(i+1)); }catch(e){} }
   }
+  document.getElementById('startBtn').addEventListener('click',function(){sfx.next();show(1)});
   back.addEventListener('click',function(){sfx.back();show(i-1)});
   next.addEventListener('click',function(){ sfx.next(); if(i===total-1){ resetAll(); } else show(i+1); });
   document.addEventListener('keydown',function(e){
