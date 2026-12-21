@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fabrication Patterns and Three Verification Levels | Slides</title>
+<meta name="schema-code" content="AAI-E-MC3-S01-READ01">
+<meta name="mapped-performance-criteria" content="PC 1.1 to 1.5, PC 2.1 to 2.5">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Source+Code+Pro:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top"><span class="brand">SWIFT AI ACADEMY</span><span>Section 3.1</span></header>
+<div class="bar" aria-hidden="true"><i id="fill"></i></div>
+
+<main id="deck">
+
+  <!-- 1 -->
+  <section class="slide" data-next="">
+    <p class="kicker">Reading Material · 0.5 hrs · Theory</p>
+    <h1>Fabrication Patterns and Three Verification Levels</h1>
+    <p class="sub">Learn four ways AI makes things up. Then learn how much checking each task needs.</p>
+    <p class="meta">AAI-E-MC3-S01-READ01 · PC 1.1 to 1.5, PC 2.1 to 2.5</p>
+    <svg class="hero" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="t">One AI answer, checked in two steps</title>
+  <desc id="d">One AI answer goes to two steps. Spot it: four fabrication patterns (invented source, invented figure, confident detail, drift from request). Check it: three levels, quick check, source check and expert check.</desc>
+  <rect x="0.5" y="0.5" width="719" height="279" rx="16" fill="#FFFFFF" stroke="#E2E6F2"/>
+  <g font-family="Rubik, Arial, sans-serif">
+    <rect x="24" y="90" width="150" height="100" rx="14" fill="#0E1B5C"/>
+    <text x="99" y="132" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">One AI</text>
+    <text x="99" y="157" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">answer</text>
+    <text x="99" y="179" text-anchor="middle" font-size="12" fill="#C9D2FF">sounds sure</text>
+
+    <path d="M176 140h34" stroke="#0E1B5C" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M203 133l8 7-8 7" stroke="#0E1B5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+    <text x="222" y="38" font-size="14" font-weight="700" fill="#3D5AFE">Spot it: 4 patterns</text>
+    <g fill="#EAEEFF" stroke="#3D5AFE" stroke-width="1.5">
+      <rect x="222" y="56" width="200" height="38" rx="19"/>
+      <rect x="222" y="110" width="200" height="38" rx="19"/>
+      <rect x="222" y="164" width="200" height="38" rx="19"/>
+      <rect x="222" y="218" width="200" height="38" rx="19"/>
+    </g>
+    <g font-size="14" fill="#0E1B5C" font-weight="500">
+      <text x="240" y="80">Invented source</text>
+      <text x="240" y="134">Invented figure</text>
+      <text x="240" y="188">Confident detail</text>
+      <text x="240" y="242">Drift from request</text>
+    </g>
+
+    <path d="M428 140h34" stroke="#0E1B5C" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M455 133l8 7-8 7" stroke="#0E1B5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+    <text x="480" y="38" font-size="14" font-weight="700" fill="#3D5AFE">Check it: 3 levels</text>
+    <g font-size="13" fill="#0E1B5C" font-weight="500">
+      <text x="480" y="76">Level 1: Quick check</text>
+      <text x="480" y="138">Level 2: Source check</text>
+      <text x="480" y="200">Level 3: Expert check</text>
+    </g>
+    <rect x="480" y="84" width="70" height="22" rx="6" fill="#9FB0FF"/>
+    <rect x="480" y="146" width="140" height="22" rx="6" fill="#6C84FF"/>
+    <rect x="480" y="208" width="210" height="22" rx="6" fill="#3D5AFE"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowZTg4MmY2Mi00Yzk1LTRhM2ItYjQyZS0zNDlkZTRkYmQ5YmEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJCDWY98bktZWJocOPyVBfEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmNmJjOTQ1MC1lODlkLTRjOTgtYjA0NC0wMmFhMDc2NDZlM2ZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoXGVmipYg3fI4B371p/PP7AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggaLjK63c+4zzOJbZfVeL7NZLFa+t5gX7v+X1XYwqw2fSkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNoHD0PKKvr1FdNg01xIip0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHmAJP7ESZRWY71HVzcmGHLY85XJNL5i6sejVQFlQKc6ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQptZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjBlODgyZjYyLTRjOTUtNGEzYi1iNDJlLTM0OWRlNGRiZDliYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQ1ZjZjOTBkLTRkNTctNGJlNC05MjhmLTYwZWE1NWVlYzU4MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBouMrrdz7jPM4ltl9V4vs1ksVr63mBfu/5fVdjCrDZ9KJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggLZTVxyr4mAwR3dKCXfQqJ1dcSY4JgpERs3UwtTbfTICiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggmkBR4oWFQdMozBBc4pmk87CVqSRHx+Y/n6C5+ZVW/FR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKdtuDF8JXZ6cFRjH+NtH6TzxC4g3XQL5YDxBy8RNODjjvQu5dOpZW7ehlpX0lqi1H4wXagoVZT0P4CYtxeCVrY=</c2pa:manifest></metadata></svg>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" data-next="why this happens">
+    <h2>1. Start with an example</h2>
+    <p class="sub">Meera, a first-year student, asks an AI tool for a source for her project on rooftop solar heaters. It replies:</p>
+    <div class="card answer">
+      <span class="label">AI reply (fictional example)</span>
+      <q>According to the
+        <button class="mk" data-note="No journal with this name exists.">Journal of Rooftop Energy Studies</button>,
+        <button class="mk" data-note="There is no real issue from this year to match.">2021</button>,
+        <button class="mk" data-note="A page number inside a journal that does not exist.">page 47</button>,
+        rooftop solar heaters save
+        <button class="mk" data-note="No data stands behind this number.">38%</button>
+        of household energy.</q>
+      <p class="note" id="mkNote" role="status" aria-live="polite">Tap each underlined part to check it.</p>
+      <p class="count" id="mkCount">0 of 4 checked</p>
+    </div>
+    <p>Meera searched and found nothing. The journal, the page and the 38% were all made up.</p>
+    <p>It looked real because it had a name, a year, a page and a number. So fabrication is easy to miss.</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide" data-next="the four patterns">
+    <h2>2. Why this happens</h2>
+    <p class="sub">AI tools pick words that sound right.</p>
+    <div class="card">
+      <p>They do not look facts up. So a reply can sound sure and have nothing real behind it.</p>
+      <p style="margin:0"><strong>This is called fabrication.</strong></p>
+    </div>
+    <p class="muted">Next, you will see the four common patterns.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" data-next="five labels">
+    <h2>3. Four patterns of fabrication</h2>
+    <p class="sub">Tap a pattern to see how to spot it.</p>
+    <div class="tabs" role="tablist" aria-label="Fabrication patterns" data-tabs="pat">
+      <button class="tab" role="tab" aria-selected="true">Invented source</button>
+      <button class="tab" role="tab" aria-selected="false">Invented figure</button>
+      <button class="tab" role="tab" aria-selected="false">Confident detail</button>
+      <button class="tab" role="tab" aria-selected="false">Drift</button>
+    </div>
+
+    <div class="card panel on" data-group="pat">
+      <div class="head">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l2.5-2.5a4 4 0 0 0-5.66-5.66L11.7 6.6"/><path d="M14 10a4 4 0 0 0-5.66 0l-2.5 2.5a4 4 0 0 0 5.66 5.66l.8-.8"/><path d="M4 4l16 16"/></svg>
+        <div><h3>Invented source</h3><span class="muted">The AI names a book, article or link that does not exist.</span></div>
+      </div>
+      <dl class="rows">
+        <dt>Warning sign</dt><dd>You cannot find the title or author.</dd>
+        <dt>Example</dt><dd>The AI says, "See the Workshop Practice Handbook, 3rd edition." No library or website lists it.</dd>
+        <dt>Not fabrication if</dt><dd>The source is real but behind a login or offline. Search the title first.</dd>
+      </dl>
+    </div>
+
+    <div class="card panel" data-group="pat">
+      <div class="head">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L7 20"/><path d="M17 4l-2 16"/><path d="M4 9h16"/><path d="M3.5 15h16"/></svg>
+        <div><h3>Invented figure</h3><span class="muted">The AI gives an exact number with no real data behind it.</span></div>
+      </div>
+      <dl class="rows">
+        <dt>Warning sign</dt><dd>A very exact number, such as 62.4%, with no source.</dd>
+        <dt>Example</dt><dd>You ask about a fictional college canteen. The AI adds, "It serves 1,240 students daily." You gave no such number.</dd>
+        <dt>Not fabrication if</dt><dd>The number was true in an earlier year. That is outdated.</dd>
+      </dl>
+    </div>
+
+    <div class="card panel" data-group="pat">
+      <div class="head">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+        <div><h3>Confident detail with no support</h3><span class="muted">The AI adds names, dates or rules that sound official but cannot be traced.</span></div>
+      </div>
+      <dl class="rows">
+        <dt>Warning sign</dt><dd>Specific details you did not ask for, stated confidently.</dd>
+        <dt>Example</dt><dd>You ask the AI to tidy a training notice. It adds, "Approved by Principal Dr. S. Patel on 3 March." The original had no such line.</dd>
+        <dt>Not fabrication if</dt><dd>The detail may be true but unchecked. Call it unsupported until you find proof.</dd>
+      </dl>
+    </div>
+
+    <div class="card panel" data-group="pat">
+      <div class="head">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h5"/><path d="M10 12c4 0 4-6 9-6"/><path d="M10 12c4 0 4 6 9 6"/><path d="M16.5 3.5L19 6l-2.5 2.5"/><path d="M16.5 15.5L19 18l-2.5 2.5"/></svg>
+        <div><h3>Drift from the request</h3><span class="muted">The answer looks good but answers a different question.</span></div>
+      </div>
+      <dl class="rows">
+        <dt>Warning sign</dt><dd>The reply is neat but does not match what you asked.</dd>
+        <dt>Example</dt><dd>You ask for a summary of Unit 2. The AI summarises Unit 3.</dd>
+        <dt>Not fabrication if</dt><dd>Your question was unclear. Ask again more clearly first.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" id="sPattern" data-next="five labels">
+    <h2>4. Spot the pattern</h2>
+    <p class="sub">Which pattern is each case? All cases are fictional.</p>
+
+    <div class="q" data-set="patterns" data-answer="Invented source" data-ok="Correct. No library or website lists it, so the source is invented.">
+      <p class="scn">The AI cites "Rural Roads Report 2022, page 14, by M. Iyer". No library or website lists it.</p>
+      <div class="opts"></div><p class="fb" role="status" aria-live="polite"></p>
+    </div>
+    <div class="q" data-set="patterns" data-answer="Invented figure" data-ok="Correct. You gave no data, so the exact number has nothing behind it.">
+      <p class="scn">You ask about a fictional canteen. The AI adds, "62.4% of students prefer the thali." You gave no data.</p>
+      <div class="opts"></div><p class="fb" role="status" aria-live="polite"></p>
+    </div>
+    <div class="q" data-set="patterns" data-answer="Confident detail" data-ok="Correct. It is a specific detail you did not ask for, and it cannot be traced.">
+      <p class="scn">You ask the AI to tidy a notice. It adds, "Approved by the Head of Department." The original had no such line.</p>
+      <div class="opts"></div><p class="fb" role="status" aria-live="polite"></p>
+    </div>
+    <div class="q" data-set="patterns" data-answer="Drift" data-ok="Correct. The answer looks good but answers a different question.">
+      <p class="scn">You ask for a summary of Unit 2. The AI neatly summarises Unit 3.</p>
+      <div class="opts"></div><p class="fb" role="status" aria-live="polite"></p>
+    </div>
+    <p class="score" id="scoreP"></p>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide" data-next="name the problem">
+    <h2>5. Not every wrong answer is fabricated</h2>
+    <p class="sub">The right word shows the next step.</p>
+    <div class="tw"><table>
+      <thead><tr><th scope="col">Label</th><th scope="col">What it means</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Fabricated</th><td>Made up. Nothing real exists.</td><td>Remove it.</td></tr>
+        <tr><th scope="row">Unsupported</th><td>May be true, but no proof found.</td><td>Find proof or mark it unchecked.</td></tr>
+        <tr><th scope="row">Outdated</th><td>True once, but it has changed.</td><td>Replace it using a current source.</td></tr>
+        <tr><th scope="row">Contested</th><td>Reliable sources disagree.</td><td>Show both views.</td></tr>
+        <tr><th scope="row">Inaccurate</th><td>Real source, wrong detail.</td><td>Correct the detail.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" data-next="three levels">
+    <h2>6. Name the problem</h2>
+    <p class="sub">Pick the best label for each case. All cases are fictional.</p>
+
+    <div class="q" data-answer="Fabricated" data-ok="Correct. The source does not exist, so remove it.">
+      <p class="scn">The AI cites "Metro Study Guide, 5th edition, by A. Rao". No library or website lists it.</p>
+      <div class="opts"></div><p class="fb" role="status" aria-live="polite"></p>
+    </div>
+    <div class="q" data-answer="Outdated" data-ok="Correct. It was true once. Replace it using the current notice.">
+      <p class="scn">The AI gives a fee date that was right last year. A new notice has changed it.</p>
+      <div class="opts"></div><p class="fb" role="status" aria-live="polite"></p>
+    </div>
+    <div class="q" data-answer="Contested" data-ok="Correct. Show both views and name the sources.">
+      <p class="scn">Two reliable textbooks give different dates for one event. The AI shows only one date.</p>
+      <div class="opts"></div><p class="fb" role="status" aria-live="polite"></p>
+    </div>
+    <div class="q" data-answer="Unsupported" data-ok="Correct. It may be true. Find proof or mark it unchecked.">
+      <p class="scn">The AI adds "Approved by the Principal on 3 March" to a notice. Nobody has checked it.</p>
+      <div class="opts"></div><p class="fb" role="status" aria-live="polite"></p>
+    </div>
+    <p class="score" id="score1"></p>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide" data-next="pick the level">
+    <h2>7. Three levels of checking</h2>
+    <p class="sub">Ask first: what happens if this is wrong? The answer sets how deep you check.</p>
+    <div class="tabs" role="tablist" aria-label="Verification levels" data-tabs="lvl">
+      <button class="tab" role="tab" aria-selected="true"><span class="depth" aria-hidden="true"><i class="on"></i><i></i><i></i></span>Level 1</button>
+      <button class="tab" role="tab" aria-selected="false"><span class="depth" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Level 2</button>
+      <button class="tab" role="tab" aria-selected="false"><span class="depth" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Level 3</button>
+    </div>
+    <div class="card panel on" data-group="lvl">
+      <h3>Level 1: Quick check</h3><span class="muted">Low stakes</span>
+      <dl class="rows" style="margin-top:.75rem">
+        <dt>Use for</dt><dd>A title idea or practice question.</dd>
+        <dt>Do</dt><dd>Reread the answer. Search the main claim once.</dd>
+        <dt>Record</dt><dd>One line in your notes.</dd>
+      </dl>
+    </div>
+    <div class="card panel" data-group="lvl">
+      <h3>Level 2: Source check</h3><span class="muted">Medium stakes</span>
+      <dl class="rows" style="margin-top:.75rem">
+        <dt>Use for</dt><dd>Marks, a presentation, or a notice others will read.</dd>
+        <dt>Do</dt><dd>Check each name, number and date in a trusted source.</dd>
+        <dt>Record</dt><dd>Claim, source and result.</dd>
+      </dl>
+    </div>
+    <div class="card panel" data-group="lvl">
+      <h3>Level 3: Expert check</h3><span class="muted">High stakes</span>
+      <dl class="rows" style="margin-top:.75rem">
+        <dt>Use for</dt><dd>Safety, health, money, legal matters or other people's records.</dd>
+        <dt>Do</dt><dd>Find the claim in the official document. Then ask a qualified or authorised person, such as your instructor, before acting. Never act on an AI answer alone.</dd>
+        <dt>Record</dt><dd>Full record with the confirming person's name and date.</dd>
+      </dl>
+    </div>
+    <div class="sources">
+      <p><strong>Trust sources in this order:</strong> an official notice or manual, your institute's own page or textbook, then a reliable news report.</p>
+      <p>The AI reply is never a source. A confident tone, a neat layout or a working link proves nothing.</p>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide" id="sSort" data-next="a worked record">
+    <h2>8. Sort the tasks</h2>
+    <p class="sub">Tap a task. Then tap the level of checking it needs. All tasks are fictional.</p>
+    <div class="tray" id="tray" aria-label="Tasks to sort"></div>
+    <p class="hint" id="sortMsg" role="status" aria-live="polite">Tap a task to begin.</p>
+    <div class="cols">
+      <button type="button" class="col" data-level="1"><span class="ct">Level 1</span><span class="cs">Quick check</span><span class="drop" aria-live="polite"></span></button>
+      <button type="button" class="col" data-level="2"><span class="ct">Level 2</span><span class="cs">Source check</span><span class="drop" aria-live="polite"></span></button>
+      <button type="button" class="col" data-level="3"><span class="ct">Level 3</span><span class="cs">Expert check</span><span class="drop" aria-live="polite"></span></button>
+    </div>
+    <p class="score" id="scoreS"></p>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide" data-next="try it yourself">
+    <h2>9. A worked record</h2>
+    <p class="sub">Mohan, an ITI trainee, is told by the AI, "The workshop file must have at most 10 pages, as per Training Notice 5." His record is below (fictional example).</p>
+    <div class="tw"><table>
+      <tbody>
+        <tr><th scope="row">Claim</th><td>The workshop file must have at most 10 pages.</td></tr>
+        <tr><th scope="row">Stakes rating</th><td>Medium, as marks depend on it. Level 2.</td></tr>
+        <tr><th scope="row">Source</th><td>Training Notice 5, on the institute's official page.</td></tr>
+        <tr><th scope="row">Comparison</th><td>The notice says 15 pages.</td></tr>
+        <tr><th scope="row">Correction</th><td>Replace 10 with 15. The claim was inaccurate, not fabricated.</td></tr>
+        <tr class="final"><th scope="row">Final decision</th><td>Use 15 pages.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide" data-next="check before use">
+    <h2>10. Try it yourself</h2>
+    <p class="sub">Ask an AI tool for two books on the history of Indian railways, with authors. Search for each title. Then come back and note your results.</p>
+    <div class="warn"><p><strong>Never type Aadhaar, PAN or bank details into an AI tool.</strong></p></div>
+    <div class="card">
+      <span class="label">Book 1</span>
+      <div class="row">
+        <input type="text" aria-label="Book 1 title" placeholder="Title the AI gave">
+        <select aria-label="Book 1 result"><option value="">Result</option><option>Found</option><option>Not found</option><option>Different author</option></select>
+        <select aria-label="Book 1 label"><option value="">Label</option><option>Fabricated</option><option>Unsupported</option><option>Outdated</option><option>Contested</option><option>Inaccurate</option></select>
+      </div>
+      <span class="label" style="margin-top:.5rem">Book 2</span>
+      <div class="row" style="margin:0">
+        <input type="text" aria-label="Book 2 title" placeholder="Title the AI gave">
+        <select aria-label="Book 2 result"><option value="">Result</option><option>Found</option><option>Not found</option><option>Different author</option></select>
+        <select aria-label="Book 2 label"><option value="">Label</option><option>Fabricated</option><option>Unsupported</option><option>Outdated</option><option>Contested</option><option>Inaccurate</option></select>
+      </div>
+    </div>
+    <p class="muted">Your notes stay on this page. They are not saved or sent anywhere.</p>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide" data-next="quick recap">
+    <h2>11. Check before use</h2>
+    <p class="sub">Tick each box before you use any AI answer.</p>
+    <label class="cb"><input type="checkbox"><span>What happens if this is wrong? Pick Level 1, 2 or 3.</span></label>
+    <label class="cb"><input type="checkbox"><span>Can I name a real source for every name, number and date?</span></label>
+    <label class="cb"><input type="checkbox"><span>Have I written my record? The final text is my responsibility.</span></label>
+    <div class="warn"><p>For safety, health, money or legal work, a qualified person decides.</p></div>
+  </section>
+
+  <!-- 13 -->
+  <section class="slide" data-next="">
+    <h2>12. Recap</h2>
+    <p class="sub">Five things to carry with you.</p>
+    <ol class="recap">
+      <li>Fabrication is a made-up source, figure or detail, or an off-topic answer.</li>
+      <li>A confident tone is not proof.</li>
+      <li>Name the problem: fabricated, unsupported, outdated, contested or inaccurate.</li>
+      <li>Match the check to the stakes: quick, source or expert.</li>
+      <li>Write a record: claim, stakes, source, comparison, correction and decision.</li>
+    </ol>
+    <p class="srcnote">All examples in this reading are fictional. No real learner, employer or institution is described.<br>
+      Schema code: AAI-E-MC3-S01-READ01. Section 3.1 Fabrication and Verification Depth.<br>Mapped criteria: PC 1.1 to 1.5, PC 2.1 to 2.5. Language: English.</p>
+  </section>
+
+</main>
+
+<nav class="nav" aria-label="Slide navigation">
+  <button class="btn" id="back">Back</button>
+  <span class="pos" id="pos" aria-live="polite"></span>
+  <button class="btn primary" id="next"><span id="nextTxt">Next</span></button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
