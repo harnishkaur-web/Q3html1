@@ -329,3 +329,5 @@ body.intro-on main{padding:2rem 1.25rem}
 .lvls i{width:1.2rem;height:2px;background:var(--line-2)}
 @media (prefers-reduced-motion:reduce){.chat mark{animation:none}}
 @media print{.slide.intro{display:none}}
+.flow{width:min(500px,100%);height:auto;margin:0 0 1.5rem}
+.slide.intro h1{max-width:18em}
