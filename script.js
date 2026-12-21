@@ -1,4 +1,55 @@
 (function(){
+  /* ---------- sound effects (Web Audio, no files) ---------- */
+  var AC=null, muted=false;
+  try{ muted=localStorage.getItem('sfxMuted')==='1'; }catch(e){}
+  function ctx(){
+    if(!AC){ var C=window.AudioContext||window.webkitAudioContext; if(!C) return null; AC=new C(); }
+    if(AC.state==='suspended') AC.resume();
+    return AC;
+  }
+  function tone(f,t,d,type,v,slide){
+    var c=ctx(); if(!c||muted) return;
+    var o=c.createOscillator(), g=c.createGain(), s=c.currentTime+(t||0);
+    o.type=type||'sine';
+    o.frequency.setValueAtTime(f,s);
+    if(slide) o.frequency.exponentialRampToValueAtTime(slide,s+d);
+    g.gain.setValueAtTime(0.0001,s);
+    g.gain.exponentialRampToValueAtTime(v||0.12,s+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001,s+d);
+    o.connect(g); g.connect(c.destination);
+    o.start(s); o.stop(s+d+0.03);
+  }
+  var sfx={
+    tap:function(){ tone(700,0,.07,'triangle',.07); },
+    next:function(){ tone(520,0,.08,'sine',.1); tone(780,.07,.13,'sine',.1); },
+    back:function(){ tone(780,0,.08,'sine',.09); tone(520,.07,.13,'sine',.09); },
+    ok:function(){ tone(660,0,.12,'sine',.12); tone(880,.1,.12,'sine',.12); tone(1320,.2,.2,'sine',.11); },
+    bad:function(){ tone(240,0,.2,'sawtooth',.06,140); },
+    flip:function(){ tone(320,0,.18,'sine',.1,760); },
+    reveal:function(){ tone(540,0,.1,'triangle',.1); tone(810,.08,.14,'triangle',.1); },
+    stamp:function(){ tone(130,0,.22,'square',.12,60); tone(70,.02,.3,'sine',.2); },
+    win:function(){ [523,659,784,1047].forEach(function(f,k){ tone(f,k*.11,.22,'sine',.12); }); }
+  };
+
+  var snd=document.getElementById('snd'), sndUse=document.getElementById('sndUse');
+  function paintSnd(){
+    sndUse.setAttribute('href',muted?'#i-mute':'#i-vol');
+    snd.setAttribute('aria-pressed',muted?'false':'true');
+    snd.setAttribute('aria-label',muted?'Sound effects off. Tap to turn on':'Sound effects on. Tap to turn off');
+  }
+  paintSnd();
+  snd.addEventListener('click',function(){
+    muted=!muted; try{ localStorage.setItem('sfxMuted',muted?'1':'0'); }catch(e){}
+    paintSnd(); if(!muted) sfx.tap();
+  });
+  /* soft click on every other button and radio card */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button,.rc');
+    if(!b||b.id==='next'||b.id==='back'||b.id==='snd'||b.classList.contains('flip')||b.id==='stampBtn') return;
+    sfx.tap();
+  },true);
+
+  /* ---------- slides ---------- */
   var slides=[].slice.call(document.querySelectorAll('.slide'));
   var i=0, total=slides.length;
   var back=document.getElementById('back'), next=document.getElementById('next'),
@@ -16,13 +67,13 @@
     window.scrollTo(0,0);
     if(push!==false){ try{ history.replaceState(null,'','#'+(i+1)); }catch(e){} }
   }
-  back.addEventListener('click',function(){show(i-1)});
-  next.addEventListener('click',function(){ if(i===total-1){ resetAll(); } else show(i+1); });
+  back.addEventListener('click',function(){sfx.back();show(i-1)});
+  next.addEventListener('click',function(){ sfx.next(); if(i===total-1){ resetAll(); } else show(i+1); });
   document.addEventListener('keydown',function(e){
     var tag=(e.target.tagName||'').toLowerCase();
     if(tag==='input'||tag==='select'||tag==='textarea') return;
-    if(e.key==='ArrowRight'&&i<total-1) show(i+1);
-    if(e.key==='ArrowLeft'&&i>0) show(i-1);
+    if(e.key==='ArrowRight'&&i<total-1){ sfx.next(); show(i+1); }
+    if(e.key==='ArrowLeft'&&i>0){ sfx.back(); show(i-1); }
   });
 
   /* tap-to-reveal */
@@ -35,6 +86,15 @@
       note.textContent=m.getAttribute('data-note');
       var c=Object.keys(seen).length;
       cnt.textContent=c+' of 4 checked'+(c===4?'. None of them is real.':'');
+      if(c===4) sfx.win(); else sfx.reveal();
+    });
+  });
+
+  /* flip cards */
+  document.querySelectorAll('.flip').forEach(function(f){
+    f.addEventListener('click',function(){
+      var on=f.getAttribute('aria-pressed')==='true';
+      f.setAttribute('aria-pressed',on?'false':'true'); sfx.flip();
     });
   });
 
@@ -59,7 +119,6 @@
 
   /* quizzes */
   var labelSet=['Fabricated','Unsupported','Outdated','Contested','Inaccurate'];
-  var levelSet=['Level 1','Level 2','Level 3'];
   var patternSet=['Invented source','Invented figure','Confident detail','Drift'];
   function setupQuiz(slide,scoreId){
     var qs=[].slice.call(slide.querySelectorAll('.q')), right=0;
@@ -71,10 +130,11 @@
         var b=document.createElement('button'); b.type='button'; b.className='opt'; b.textContent=o;
         b.addEventListener('click',function(){
           if(o===ans){
-            b.classList.add('right'); q.classList.add('done'); fb.textContent=q.getAttribute('data-ok');
-            right++; if(right===qs.length) sc.textContent='All '+qs.length+' correct. Well done.';
+            b.classList.add('right'); q.classList.add('done'); fb.textContent=q.getAttribute('data-ok'); fb.className='fb good';
+            right++; sfx.ok();
+            if(right===qs.length){ sc.textContent='All '+qs.length+' correct. Well done.'; setTimeout(sfx.win,350); }
           }else{
-            b.classList.add('wrong'); fb.textContent='Not quite. Look at the earlier slide and try again.';
+            b.classList.add('wrong'); fb.textContent='Not quite. Look at the earlier slide and try again.'; fb.className='fb bad'; sfx.bad();
           }
         });
         box.appendChild(b);
@@ -112,10 +172,37 @@
         var lv=parseInt(c.getAttribute('data-level'),10);
         if(sel.l===lv){
           var s=document.createElement('span'); s.textContent=sel.t; c.querySelector('.drop').appendChild(s);
-          sel.el.remove(); msg.textContent='Correct. '+sel.w; sel=null; left--;
-          if(left===0){ sc.textContent='All 6 sorted. Well done.'; msg.textContent+=' '; }
+          sel.el.remove(); msg.textContent='Correct. '+sel.w; sel=null; left--; sfx.ok();
+          if(left===0){ sc.textContent='All 6 sorted. Well done.'; msg.textContent+=' '; setTimeout(sfx.win,350); }
         }else{
-          msg.textContent='Not quite. Think about what happens if this task is wrong, then try again.';
+          msg.textContent='Not quite. Think about what happens if this task is wrong, then try again.'; sfx.bad();
+        }
+      });
+    });
+  })();
+
+  /* stamp */
+  (function(){
+    var btn=document.getElementById('stampBtn'), st=document.getElementById('stamp');
+    btn.addEventListener('click',function(){
+      if(st.classList.contains('on')) return;
+      st.classList.add('on'); sfx.stamp();
+      btn.textContent='Stamped'; btn.disabled=true;
+    });
+  })();
+
+  /* radio cards */
+  (function(){
+    var box=document.getElementById('rcs'), fb=document.getElementById('rcFb');
+    var ans=box.getAttribute('data-answer');
+    [].forEach.call(box.querySelectorAll('input'),function(r){
+      r.addEventListener('change',function(){
+        [].forEach.call(box.querySelectorAll('.rc'),function(c){c.classList.remove('sel','right','wrong')});
+        var card=r.closest('.rc');
+        if(r.value===ans){
+          card.classList.add('right'); fb.textContent=box.getAttribute('data-ok'); fb.className='fb good'; sfx.ok();
+        }else{
+          card.classList.add('wrong'); fb.textContent='Not quite. Ask: what happens if this is wrong? Then try again.'; fb.className='fb bad'; sfx.bad();
         }
       });
     });
