@@ -294,7 +294,4 @@ textarea{resize:vertical;min-height:5rem}
 
 /* locked Next */
 .btn.primary[disabled]{background:rgba(255,255,255,.1);color:var(--dim);box-shadow:none;opacity:1;filter:none}
-.pos{max-width:50
-/* locked Next */
-.btn.primary[disabled]{background:rgba(255,255,255,.1);color:var(--dim);box-shadow:none;opacity:1;filter:none}
 .pos{max-width:50%}
