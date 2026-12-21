@@ -57,7 +57,7 @@
       fill=document.getElementById('fill');
 
   /* Next stays locked until the task on the current slide is done */
-  var done={};
+  var done={0:1,5:1,10:1}; /* slides with no task (title, label table, free-text) are never locked */
   function updNext(){
     var locked=(i!==total-1)&&!done[i];
     next.disabled=locked;
