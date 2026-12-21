@@ -56,13 +56,23 @@
       nextTxt=document.getElementById('nextTxt'), pos=document.getElementById('pos'),
       fill=document.getElementById('fill');
 
+  /* Next stays locked until the task on the current slide is done */
+  var done={};
+  function updNext(){
+    var locked=(i!==total-1)&&!done[i];
+    next.disabled=locked;
+    pos.textContent=(i+1)+' / '+total+(locked?' · Finish the task to continue':'');
+  }
+  function pass(k){ if(k<0) return; if(!done[k]){ done[k]=1; updNext(); } }
+  function idxOf(el){ return slides.indexOf(el.closest('.slide')); }
+
   function show(n,push){
     i=Math.max(0,Math.min(total-1,n));
     slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
     var last=i===total-1;
     back.disabled=i===0;
     next.textContent=last?'Start over':'Next';
-    pos.textContent=(i+1)+' / '+total;
+    updNext();
     fill.style.width=((i+1)/total*100)+'%';
     window.scrollTo(0,0);
     if(push!==false){ try{ history.replaceState(null,'','#'+(i+1)); }catch(e){} }
@@ -72,7 +82,7 @@
   document.addEventListener('keydown',function(e){
     var tag=(e.target.tagName||'').toLowerCase();
     if(tag==='input'||tag==='select'||tag==='textarea') return;
-    if(e.key==='ArrowRight'&&i<total-1){ sfx.next(); show(i+1); }
+    if(e.key==='ArrowRight'&&i<total-1&&!next.disabled){ sfx.next(); show(i+1); }
     if(e.key==='ArrowLeft'&&i>0){ sfx.back(); show(i-1); }
   });
 
@@ -86,7 +96,7 @@
       note.textContent=m.getAttribute('data-note');
       var c=Object.keys(seen).length;
       cnt.textContent=c+' of 4 checked'+(c===4?'. None of them is real.':'');
-      if(c===4) sfx.win(); else sfx.reveal();
+      if(c===4){ sfx.win(); pass(idxOf(m)); } else sfx.reveal();
     });
   });
 
@@ -95,6 +105,8 @@
     f.addEventListener('click',function(){
       var on=f.getAttribute('aria-pressed')==='true';
       f.setAttribute('aria-pressed',on?'false':'true'); sfx.flip();
+      f.setAttribute('data-seen','1');
+      if(document.querySelectorAll('.flip[data-seen]').length===document.querySelectorAll('.flip').length) pass(idxOf(f));
     });
   });
 
@@ -103,7 +115,10 @@
     var g=list.getAttribute('data-tabs');
     var tabs=[].slice.call(list.querySelectorAll('.tab'));
     var panels=[].slice.call(list.parentNode.querySelectorAll('.panel[data-group="'+g+'"]'));
+    var visited={};
     function pick(k){
+      visited[k]=1;
+      if(Object.keys(visited).length===tabs.length) pass(idxOf(list));
       tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===k?'true':'false'); t.tabIndex=j===k?0:-1;});
       panels.forEach(function(p,j){p.classList.toggle('on',j===k)});
     }
@@ -132,7 +147,7 @@
           if(o===ans){
             b.classList.add('right'); q.classList.add('done'); fb.textContent=q.getAttribute('data-ok'); fb.className='fb good';
             right++; sfx.ok();
-            if(right===qs.length){ sc.textContent='All '+qs.length+' correct. Well done.'; setTimeout(sfx.win,350); }
+            if(right===qs.length){ pass(slides.indexOf(slide)); sc.textContent='All '+qs.length+' correct. Well done.'; setTimeout(sfx.win,350); }
           }else{
             b.classList.add('wrong'); fb.textContent='Not quite. Look at the earlier slide and try again.'; fb.className='fb bad'; sfx.bad();
           }
@@ -173,7 +188,7 @@
         if(sel.l===lv){
           var s=document.createElement('span'); s.textContent=sel.t; c.querySelector('.drop').appendChild(s);
           sel.el.remove(); msg.textContent='Correct. '+sel.w; sel=null; left--; sfx.ok();
-          if(left===0){ sc.textContent='All 6 sorted. Well done.'; msg.textContent+=' '; setTimeout(sfx.win,350); }
+          if(left===0){ pass(idxOf(tray)); sc.textContent='All 6 sorted. Well done.'; msg.textContent+=' '; setTimeout(sfx.win,350); }
         }else{
           msg.textContent='Not quite. Think about what happens if this task is wrong, then try again.'; sfx.bad();
         }
@@ -186,7 +201,7 @@
     var btn=document.getElementById('stampBtn'), st=document.getElementById('stamp');
     btn.addEventListener('click',function(){
       if(st.classList.contains('on')) return;
-      st.classList.add('on'); sfx.stamp();
+      st.classList.add('on'); sfx.stamp(); pass(idxOf(btn));
       btn.textContent='Stamped'; btn.disabled=true;
     });
   })();
@@ -194,13 +209,16 @@
   /* radio cards */
   (function(){
     var box=document.getElementById('rcs'), fb=document.getElementById('rcFb');
-    var ans=box.getAttribute('data-answer');
+    var ans=box.getAttribute('data-answer'), rcOk=false, sl=idxOf(box);
+    var cbs=[].slice.call(slides[sl].querySelectorAll('.cb input'));
+    function chk(){ if(rcOk&&cbs.every(function(c){return c.checked})) pass(sl); }
+    cbs.forEach(function(c){ c.addEventListener('change',chk); });
     [].forEach.call(box.querySelectorAll('input'),function(r){
       r.addEventListener('change',function(){
         [].forEach.call(box.querySelectorAll('.rc'),function(c){c.classList.remove('sel','right','wrong')});
         var card=r.closest('.rc');
         if(r.value===ans){
-          card.classList.add('right'); fb.textContent=box.getAttribute('data-ok'); fb.className='fb good'; sfx.ok();
+          card.classList.add('right'); fb.textContent=box.getAttribute('data-ok'); fb.className='fb good'; sfx.ok(); rcOk=true; chk();
         }else{
           card.classList.add('wrong'); fb.textContent='Not quite. Ask: what happens if this is wrong? Then try again.'; fb.className='fb bad'; sfx.bad();
         }
